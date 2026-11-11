@@ -1,0 +1,85 @@
+# Core Strands Framework
+# Pinned to the current 1.x Harness SDK line (see https://strandsagents.com/changelog/)
+strands-agents>=1.54.0,<2.0.0
+# strands-agents-tools 0.9.0 (Nov 2026) REMOVED the legacy tool set this repo
+# uses (calculator, current_time, http_request, use_aws, mem0_memory, ...),
+# relocating them into core `strands.vended_tools` or separate packages with
+# behavior changes. Pin to the 0.8.x line so the labs keep working as written;
+# migrating every lab to the 0.9.x tool homes is tracked in MAINTAINERS.md.
+strands-agents-tools>=0.8.0,<0.9.0
+
+# Strands Evals SDK (Lab 7, Lab 18) - separate package, first released Dec 2025
+strands-agents-evals>=1.2.0,<2.0.0
+
+# AWS Integration
+boto3>=1.34.0
+
+# Environment Management
+python-dotenv>=1.0.0
+
+# Web UI (Lab 12)
+streamlit>=1.45.0
+
+# MCP Integration (Lab 10)
+# Strands pins mcp below v2.0.0 internally; mirror that constraint here.
+mcp>=1.0.0,<2.0.0
+
+# Observability (Lab 7) - native OpenTelemetry export
+opentelemetry-api>=1.25.0
+opentelemetry-sdk>=1.25.0
+
+# Optional third-party observability/eval stack still covered in Lab 7 for comparison
+langfuse>=2.0.0
+# ragas is referenced only in Lab 7's README (no lab file imports it). It is left
+# out of the default install because its `instructor` dependency pins
+# docstring-parser<0.16, which does not import on Python 3.14. Install it when you
+# reach the Lab 7 RAG-evaluation step: pip install ragas
+# ragas>=0.2.0
+
+# Memory (Lab 9) - required by strands_tools.mem0_memory (the `mem0` import
+# is provided by the `mem0ai` PyPI package, not a package literally named
+# `mem0`). This was missing from requirements.txt even before this update -
+# verified `from strands_tools import mem0_memory` fails without it.
+mem0ai>=0.1.0
+
+
+# ---------------------------------------------------------------------------
+# Optional extras for the new 2026-update labs (13-18). Installed separately
+# rather than unconditionally here, since some require system libraries
+# (Docker, PortAudio) or extra cloud credentials. Uncomment as needed, or
+# install per the pip command shown in each lab's README.
+# ---------------------------------------------------------------------------
+
+# Lab 15 (Plugins & Interventions) - CedarAuthorization requires the cedarpy
+# binding, which is NOT pulled in by the core strands-agents package above.
+# Verified: `from strands.vended_interventions.cedar import CedarAuthorization`
+# raises ImportError without this extra installed.
+#   pip install "strands-agents[cedar]"
+
+# Lab 17 (Bidirectional Streaming / Voice) - install one of:
+#   pip install "strands-agents[bidi]"                 # no local audio I/O
+#   pip install "strands-agents[bidi,bidi-pyaudio]"     # with mic/speaker I/O
+#   pip install "strands-agents[bidi-all,bidi-pyaudio]" # all providers + audio
+# Also requires the PortAudio system library for local mic/speaker I/O:
+#   macOS:  brew install portaudio
+#   Ubuntu: sudo apt-get install portaudio19-dev
+
+# Lab 6 (Agent Communication) - real A2A protocol examples (a2a_team.py):
+# Verified: `from strands.multiagent.a2a import A2AServer` raises
+# ModuleNotFoundError ("No module named 'a2a'") without this extra.
+#   pip install 'strands-agents[a2a]'
+
+# Lab 12 (Web UI) - async streaming extension (fastapi_streaming.py):
+#   pip install fastapi uvicorn
+
+# Lab 14 (Sandbox) - Strands Shell example (strands_shell_sandbox.py) uses a
+# SEPARATE package (not the core SDK's DockerSandbox). Verified against
+# strands-shell 0.3.3.
+#   pip install strands-shell
+
+# Lab 9 (Memory & Persistence) - the community mem0_memory tool
+# (strands_tools.mem0_memory) requires the `mem0` module, provided by the
+# `mem0ai` PyPI package (NOT `mem0` - that name is unrelated on PyPI).
+# Verified: `from strands_tools import mem0_memory` raises ModuleNotFoundError
+# without it installed. This was missing even before the 2026 SDK update.
+#   pip install mem0ai

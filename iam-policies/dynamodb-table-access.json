@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DynamoDBTableOperations",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:*:*:table/strands-agents-*",
+        "arn:aws:dynamodb:*:*:table/user_profiles",
+        "arn:aws:dynamodb:*:*:table/employee_data"
+      ]
+    },
+    {
+      "Sid": "DynamoDBIndexAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:Query",
+        "dynamodb:Scan"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:*:*:table/strands-agents-*/index/*",
+        "arn:aws:dynamodb:*:*:table/user_profiles/index/*",
+        "arn:aws:dynamodb:*:*:table/employee_data/index/*"
+      ]
+    }
+  ]
+}

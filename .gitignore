@@ -1,0 +1,148 @@
+# Dependencies
+node_modules/
+*.log
+
+# Python bytecode/caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Lab-generated runtime artifacts (sessions, snapshots, memory, saved eval experiments)
+labs/lab-16-sessions-snapshots/.sessions/
+labs/lab-16-sessions-snapshots/.snapshot_sessions/
+labs/**/.strands/
+labs/**/lab16_snapshot.json
+labs/**/*_evaluation.json
+labs/**/lab07_basic_evaluation.json
+
+# Environment variables and secrets
+venv/
+.env
+.env.*
+!.env.example
+.env.local
+.env.production
+.env.development
+
+# AWS Credentials and Configuration
+.aws/
+aws-exports.js
+amplifyconfiguration.json
+amplify-meta.json
+
+# Secrets and Keys
+*.pem
+*.key
+*.cert
+*.p12
+secrets.json
+credentials.json
+
+# Build outputs
+dist/
+build/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+desktop.ini
+$RECYCLE.BIN/
+.directory
+.Trash-*
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Backup Files
+*.backup
+*.bak
+*.old
+
+# Local scratch / private notes (never commit)
+*.private.md
+*.internal.md
+scratch/
+notes/
+
+# Deployment configuration (contains actual app IDs and account info)
+config/deployment.json
+
+# Test Data with Sensitive Info
+test-data/
+fixtures/sensitive/
+
+# Local Development
+.local/
+local-config.json
+
+# CI/CD Secrets
+.github/secrets/
+.gitlab-ci-secrets/
+
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+
+# Log Files with Potential Sensitive Data
+logs/
+*.log.*
+error.log
+debug.log
+
+# Coverage Reports
+coverage/
+.nyc_output/
+
+# Package Manager Files
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+
+# Local-only experiments
+personal/
+lab-samples/
+
+# Virtual Environments
+strands-venv/
+strands-test-venv/
+strands-test-venv2/
+labs/strands-venv/
+venv/
+.venv/
+env/
+.env/
+
+# Samples (external repo)
+samples/
+
+# Kiro/Amazon Q config
+.amazonq/
+.kiro/
+# --- Sanitization standard: development-process material stays local ---
+BUILD-LOG*.md
+RESUME.md
+PHASES.md
+PROJECT-BRIEF.md
+DECISIONS.md
+BUILD-STATE.md
+RUN-OF-SHOW.md
+CHANGELOG.internal*.md
+/notes
+*-log.md
+*.log
+probes/results*/
+probes/results*.json
+exit-evidence/
+deep-work/
+.kiro/specs/

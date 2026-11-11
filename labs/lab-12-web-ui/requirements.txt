@@ -1,0 +1,18 @@
+# Lab 12: Web UI Requirements
+# Strands Agents
+strands-agents>=1.54.0,<2.0.0
+strands-agents-tools>=0.8.0,<1.0.0
+
+# Web Framework
+streamlit>=1.45.0
+
+# AWS SDK
+boto3>=1.34.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+
+# Optional: for fastapi_streaming.py (async streaming extension)
+# fastapi>=0.110.0
+# uvicorn>=0.29.0
