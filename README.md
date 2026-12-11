@@ -353,7 +353,7 @@ track. See [ts-labs/README.md](ts-labs/README.md).
 
 - 🐛 **Issues**: [GitHub Issues](https://github.com/Tech-Star1/Strands-Agents-Labs/issues)
 - 💬 **Discussions**: [GitHub Discussions](https://github.com/Tech-Star1/Strands-Agents-Labs/discussions)
-- 📧 **Contact**: [yowarner24@gmail.com](mailto:yowarner24@gmail.com)
+- 📧 **Contact**: [warner.bell21@gmail.com](mailto:warner.bell21@gmail.com)
 
 ---
 
